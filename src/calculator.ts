@@ -17,6 +17,7 @@ export type Side = 'long' | 'short'
 type CommonField = 'balance' | 'risk' | 'entry' | 'stop' | 'target' | 'fee' | 'leverage'
 export type Field = CommonField | IndiaField
 export type Setup = Record<CommonField, string> & {
+  quoteSymbol?: string
   india?: India
   side: Side
   currency: Currency
@@ -129,7 +130,7 @@ export function summary(s: Setup, r: Result) {
   const {amount,label} = quantity(s,r)
   const m = s.india
   return [
-    'TradeKit · ' + (s.side === 'long' ? 'Long' : 'Short') + ' · ' + (m ? segmentLabel(m)+' · INR' : s.currency),
+    'TradeKit · ' + (s.quoteSymbol ? s.quoteSymbol+' · ' : '') + (s.side === 'long' ? 'Long' : 'Short') + ' · ' + (m ? segmentLabel(m)+' · INR' : s.currency),
     'Balance ' + price(s.balance) + ' · Risk budget ' + s.risk + '%' + (!m || m.segment==='intraday' ? ' · Leverage ' + s.leverage + '×' : ''),
     'Entry ' + price(s.entry) + ' · Stop ' + price(s.stop) + (s.target ? ' · Target ' + price(s.target) : ''),
     'Position size ' + amount+' '+label+(r.indian?.lots ? ' × '+m!.lotSize+' = '+format(r.units,0,0,true)+' units' : '')+' · Value ' + money(r.notional, s.currency),
