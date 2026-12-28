@@ -1,0 +1,92 @@
+.market-view {container-type:inline-size; gap:8px}
+.market-view.panel .panel-heading {margin:0}
+.mode-switch,.symbol-picker,.use-price,.period button,.asof button {color:var(--text); font-size:12px}
+.mode-switch,.use-price,.period {border:1px solid var(--edge); border-radius:20px; background:var(--capsule)}
+.mode-switch,.use-price {min-height:32px; padding:0 11px; gap:6px}
+.mode-switch:hover,.period button:hover,.asof button:hover {background:var(--chip); color:var(--ink)}
+.symbol-picker {gap:7px; font-size:15px; font-weight:620; letter-spacing:-.25px; min-height:32px; min-width:0; color:var(--ink)}
+.symbol-picker span {overflow:hidden; text-overflow:ellipsis}
+.symbol-picker svg:last-child {color:var(--muted)}
+.symbol-picker:hover svg,.instrument-list button:hover b {color:var(--ink)}
+.quote-head,.quote-head>div,.quote-foot,.period,.asof {display:flex; align-items:center; gap:9px}
+.quote-head {justify-content:space-between; flex-wrap:wrap; row-gap:4px}
+.quote-head strong {font-size:clamp(21px,1.85vw,26px); letter-spacing:-.04em; font-weight:570; line-height:1.2}
+.quote-head>div>span {font-size:12px; font-weight:550}
+.asof {font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+.asof button {border-radius:50%; width:25px; height:25px; margin-left:-5px}
+.asof button:disabled {opacity:.6}
+.market-graph {display:flex; gap:11px; flex:1; margin:3px 0 22px; min-height:158px}
+.market-path {position:relative; flex:1; cursor:crosshair; touch-action:pan-y; outline-offset:3px}
+.market-path>svg {position:absolute; width:100%; height:100%; overflow:visible}
+.market-dates {display:flex; justify-content:space-between; position:absolute; top:calc(100% + 1px); width:100%; color:var(--muted); font-size:11px}
+.market-axis {position:relative; order:2; display:grid; text-align:right; color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums}
+.market-axis span {position:relative; grid-area:1 / 1; align-self:start; transform:translateY(-50%)}
+.last-dot {position:absolute; width:7px; height:7px; background:var(--ink); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 4px var(--edge)}
+.crosshair {position:absolute; pointer-events:none; inset-block:0; width:1px; background:var(--edge)}
+.crosshair>div {position:absolute; top:10%; left:10px; padding:8px 11px; border-radius:11px; border:1px solid var(--edge); color:var(--muted); font-size:11px; background:color-mix(in srgb,var(--card) 94%,transparent); box-shadow:var(--shadow); width:max-content}
+.crosshair .left {left:auto; right:10px}
+.crosshair b {display:block; color:var(--ink); font-size:13px; font-weight:600; margin-top:3px}
+.crosshair small {font-size:11px}
+.quote-foot {color:var(--muted); font-size:11.5px; flex-wrap:wrap; gap:7px 10px}
+.period {padding:2px; gap:2px}
+.period button {min-height:25px; border-radius:15px; padding:0 9px; font-size:11px; color:var(--muted)}
+.period button[aria-pressed=true] {background:var(--edge); color:var(--ink)}
+.use-price,.reference-only {margin-left:auto}
+.use-price {background:var(--cream); color:var(--on-primary); font-weight:650}
+.use-price:hover:enabled {box-shadow:0 0 13px #ffffff45; transform:translateY(-1px)}
+.reference-note,.provider-note {color:var(--muted); font-size:12px; line-height:1.55}
+.provider-note {margin-top:15px; overflow-wrap:anywhere}
+.upstox-box a,.upstox-box strong {color:var(--ink); font-weight:580}
+.upstox-box a {display:inline-flex; align-items:center; gap:2px}
+.quote-head .roll-layer>i[data-roll]::before,.quote-head .roll-layer>i[data-roll]::after {animation-duration:.16s}
+.upstox-box form {margin-top:20px}
+.upstox-box .feed-format {display:flex; align-items:center; gap:6px; font-size:13px; font-weight:520; color:var(--text)}
+.upstox-box .feed-format svg {color:var(--positive)}
+.broker-link {display:inline-flex; align-items:center; gap:5px; border-radius:16px; min-height:30px; font-size:12px; color:var(--ink); font-weight:580; padding:0 10px; background:var(--capsule); border:1px solid var(--edge)}
+.broker-link:hover {background:var(--chip); border-color:var(--muted)}
+.instrument-list+.broker-link {margin-top:14px}
+.quote-foot .broker-link {margin-left:auto}
+.broker-link+.use-price,.broker-link+.reference-only {margin-left:0}
+@container (max-width:535px) {
+  .quote-foot:has(.broker-link)>span:not(.reference-only) {order:3; width:100%}
+}
+@container (max-width:335px) {
+  .quote-foot .broker-link {font-size:11px; padding-inline:6px}
+  .quote-foot .broker-link svg,.quote-foot .use-price svg {display:none}
+  .quote-foot .use-price {padding-inline:8px}
+}
+.feed-notice {flex:1; min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); text-align:center; gap:14px; font-size:13px}
+.instrument-search input {min-width:0}
+.instrument-list {max-height:min(42dvh,345px); overflow:auto; margin-top:10px}
+.instrument-list button {width:100%; padding:12px 10px; gap:12px; text-align:left; justify-content:space-between; border-radius:10px; white-space:normal}
+.instrument-list button:hover,.instrument-list button:focus-visible {background:var(--chip)}
+.instrument-list b {font-weight:560; font-size:14px; color:var(--text)}
+.instrument-list small {font-size:12px; color:var(--muted); white-space:nowrap}
+@container (max-width:490px) {
+  .quote-head {flex-direction:column; align-items:flex-start}
+  .quote-head .asof {gap:7px; font-size:10.5px}
+  .market-graph {min-height:140px}
+  .market-view .plot-controls {gap:6px}
+  .symbol-picker {font-size:13px; gap:5px}
+  .mode-switch {padding-inline:8px; font-size:11px}
+  .mode-switch svg,.symbol-picker svg:first-child {display:none}
+  .quote-foot {font-size:11px; gap:6px}
+  .market-dates,.market-axis {font-size:10px}
+}
+@container (max-width:375px) {
+  .quote-foot>span:not(.reference-only) {order:3; width:100%}
+  .market-graph {min-height:126px}
+  .market-dates span:nth-child(2) {display:none}
+  .symbol-picker {font-size:12px}
+  .plot-style button {width:23px}
+}
+@media(max-width:450px), (min-width:761px) and (max-width:880px) {
+  .preview .mode-switch svg {display:none}
+  .preview .mode-switch {font-size:11px; padding-inline:8px}
+  .preview .plot-controls {gap:5px}
+  .preview h2 {font-size:15px}
+}
+@media(max-width:365px) {
+  .preview .panel-heading:has(.mode-switch) h2 {font-size:13px}
+  .preview .mode-switch {padding-inline:6px}
+}
