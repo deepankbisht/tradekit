@@ -17,9 +17,17 @@ const capture = async name => {
   await page.screenshot({path,fullPage:true})
   console.log(path)
 }
-for (const width of [1440,1280,1161,901,768,639,581,551,390,320]) {
-  await page.setViewportSize({width,height:width === 1440 ? 960:800})
+const laptopHeights = new Map([[1440,960],[1366,768],[1280,710],[853,473]])
+for (const width of [1440,1366,1280,1161,901,853,768,761,760,639,581,551,390,320]) {
+  const height=laptopHeights.get(width) ?? 800
+  await page.setViewportSize({width,height})
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  if (width>=761) {
+    const setup=await page.locator('.setup').boundingBox()
+    const summary=await page.locator('.summary').boundingBox()
+    assert(setup.x>=summary.x+summary.width, 'Setup and results must fit side by side at '+width)
+    if (height>=710) assert(Math.max(setup.y+setup.height,summary.y+summary.height)<=height, 'Default trade overflows at '+width)
+  }
   assert(await page.locator('.level-tag strong').evaluateAll(values => values.every(v => v.clientHeight <= 20)), 'Wrapped price at '+width)
   await capture(width)
   if (width===1440 || width===639) {

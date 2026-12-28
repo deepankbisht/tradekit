@@ -299,7 +299,6 @@ function App() {
           <button className="button primary" aria-label="Save setup" disabled={!ready} onClick={() => {rename(planTitle(setup)); show('save')}}><Bookmark/><span>Save setup</span></button>
         </div>
       </Navigation>
-      <h1>Trade calculator</h1>
       <Metrics s={setup} calc={calc}/>
       <div className="workspace">
         <TradeForm key={setup.india ? 'india':'global'} setup={setup} calc={calc} update={update} switchSegment={switchSegment}

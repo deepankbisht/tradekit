@@ -64,6 +64,7 @@ export function Navigation({setup,calc,count,light,theme,motion,setMotion,switch
       </div>
       <Brand/>
       {children}
+      <h1>Trade calculator</h1>
     </header>
     {expanded && <div className="drawer-scrim" aria-hidden="true" onClick={dismiss}/>}
     <aside ref={sidebar} id="tools" className={'sidebar '+(expanded?'expanded':'dock')} aria-label="Workspace">

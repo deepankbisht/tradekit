@@ -1,8 +1,9 @@
 /* The artwork stays behind the controls. Only the reflected light follows the pointer. */
 :root {
   --ease:cubic-bezier(.22,.76,.22,1);
-  --panel-radius:34px;
-  --wall-height:clamp(610px,50vw,830px);
+  --content-width:1024px;
+  --panel-radius:26px;
+  --wall-height:clamp(530px,43vw,660px);
   --frost:blur(14px) saturate(120%);
   --rim:inset 0 1px 1px #ffffff3d, inset 0 -1px 1px #ffffff0f, inset 0 0 9px #ffffff08, 0 8px 32px #0002;
   --bevel:linear-gradient(144deg,#ffffffdc,#e1eeff4d 8%,transparent 26%,#ffffff38 43%,transparent 58%,#d7e7ff20 76%,#fcfdffb3 97%,#cedfff38);
@@ -51,8 +52,8 @@
   height:var(--wall-height); mix-blend-mode:screen;
   animation:light-shift 12s ease-in-out infinite alternate;
 }
-.container {width:min(1136px,100% - 2 * var(--gutter)); margin:0 auto; display:flex; flex-direction:column}
-.page-heading {display:grid; align-items:center; grid-template-columns:1fr auto 1fr; padding:26px 0 0; position:relative}
+.container {width:min(var(--content-width),100% - 2 * var(--gutter)); margin:0 auto; display:flex; flex-direction:column}
+.page-heading {display:grid; align-items:center; grid-template-columns:1fr auto 1fr; padding:clamp(12px,5vh - 26px,23px) 0 0; position:relative}
 .head-controls,.markets {display:flex; align-items:center; gap:9px}
 .actions {justify-content:flex-end}
 .jump-setup {display:none}
@@ -62,17 +63,18 @@
   background:var(--capsule); border:1px solid var(--edge); border-radius:28px; color:var(--ink); box-shadow:var(--rim);
   -webkit-backdrop-filter:blur(17px); backdrop-filter:blur(17px)
 }
-.brand {padding:7px 14px 7px 12px}
-.menu-trigger {width:38px; height:38px}
+.brand {padding:6px 12px 6px 10px}
+.menu-trigger {width:36px; height:36px}
 .markets,.plot-style {position:relative; gap:2px; padding:3px; isolation:isolate}
-.markets button {width:82px; height:30px; font-size:12.5px; gap:7px; color:var(--muted); font-weight:500; border-radius:18px}
+.markets button {width:76px; height:28px; font-size:12.5px; gap:7px; color:var(--muted); font-weight:500; border-radius:18px}
 .markets button[aria-pressed=true],.markets button:hover {color:var(--ink)}
 .page-heading .primary {font-weight:650; box-shadow:inset 0 2px 2px #fff7,0 1px 8px #ffffff30,0 4px 22px #e4ecff28}
 .page-heading .button:hover:enabled,.menu-trigger:hover,.dock button:hover,.plot-controls .icon-button:hover {transform:translateY(-2px); border-color:var(--muted); box-shadow:0 4px 25px #ccdfff24, var(--rim)}
 .page-heading .primary:hover:enabled {box-shadow:0 2px 20px #fff5}
 h1 {
-  font-size:clamp(46px,4.55vw,66px); line-height:1.12; font-weight:570; letter-spacing:-.042em; word-spacing:.04em; font-variation-settings:'opsz' 36;
-  text-align:center; margin:17px auto 23px; padding:0 .1em .04em; color:var(--ink);
+  grid-column:1/-1;
+  font-size:clamp(34px,min(4vw,4.6vh),44px); line-height:1.12; font-weight:570; letter-spacing:-.042em; word-spacing:.04em; font-variation-settings:'opsz' 36;
+  text-align:center; margin:clamp(6px,4vh - 24px,14px) auto clamp(12px,4vh - 19px,20px); padding:0 .1em .04em; color:var(--ink);
   background:linear-gradient(168deg,#fff 34%,#e3e9f4 58%,#fff 73%,#b1b7c1 98%);
   background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 9px #0009);
@@ -82,9 +84,9 @@ h1 {
 .sidebar {order:3}
 footer {order:4}
 .dock,.dock nav,.dock .utilities {display:flex; gap:7px; align-items:center}
-.dock {justify-content:center; margin-top:22px}
+.dock {justify-content:center; margin-top:16px}
 .dock :is(span,small,kbd) {display:none}
-.dock button {width:37px; height:37px; border-radius:13px; color:var(--text)}
+.dock button {width:35px; height:35px; border-radius:12px; color:var(--text)}
 .sidebar :is(nav,.utilities) button>svg {width:16px;height:16px}
 .drawer-scrim {position:fixed; inset:0; z-index:29; background:#0006; backdrop-filter:blur(5px); animation:backdrop-in .25s}
 .expanded {position:fixed; left:16px; top:16px; z-index:30; padding:18px; width:min(264px,90vw); max-height:calc(100dvh - 32px); overflow:auto; background:color-mix(in srgb,var(--card) 80%,transparent); animation:drawer-in .36s var(--ease)}
@@ -94,9 +96,9 @@ footer {order:4}
 .expanded :is(nav,.utilities) button:hover {background:var(--sheen); color:var(--ink)}
 .expanded kbd,.expanded nav small {margin-left:auto; color:var(--muted); font:inherit; font-size:12px; display:flex; align-items:center; gap:4px}
 .budget-widget {border-radius:17px; margin-bottom:14px}
-@media(min-width:1340px) {
+@media(min-width:1160px) {
   .dock,.dock nav,.dock .utilities {flex-direction:column}
-  .dock {position:fixed; margin:0; top:50%; translate:0 -50%; left:calc((100vw - 1136px) / 4 - 19px); z-index:5}
+  .dock {position:fixed; margin:0; top:50%; translate:0 -50%; left:calc(50% - var(--content-width) / 2 - 54px); z-index:5}
 }
 
 /* All optics sit behind the content. The actual control geometry never tilts. */
@@ -157,7 +159,7 @@ footer {order:4}
   }
   :root[data-motion=on] [data-lit]>.liquid :is(.shine,.rim-light) {opacity:1; transition-duration:.32s}
   :root[data-motion=on] .metric::after {
-    content:""; position:absolute; pointer-events:none; z-index:-1; inset:-12px 10px; border-radius:20px;
+    content:""; position:absolute; pointer-events:none; z-index:-1; inset:-7px 7px; border-radius:16px;
     opacity:0; background:linear-gradient(120deg,#ffffff0c,#e6f0ff06);
     box-shadow:inset 0 1px 1px #ffffff15, inset 0 -1px #ffffff08;
     transform:scale(.97); transition:opacity .38s var(--ease),transform .46s var(--ease);
@@ -170,13 +172,13 @@ footer {order:4}
   :root[data-motion=on] .metric::after {inset:4px}
 }
 .panel:has(.hint:hover,.hint:focus,.currency-list),.metrics:has(.hint:hover,.hint:focus) {z-index:6}
-.metrics {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-bottom:var(--gap); padding:24px 0; --frost:blur(12px) saturate(126%)}
+.metrics {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-bottom:var(--gap); padding:var(--pad) 0; --frost:blur(12px) saturate(126%)}
 :root:not([data-theme=light]) .metrics {--glass:linear-gradient(164deg,#f5faff08,#03040825 77%,#ffffff05),#06080c46}
 :root:not([data-theme=light]) :is(.metrics,.panel) {text-shadow:0 1px 7px #0007}
 :is(.metrics,.panel) :is(input,select,button) {text-shadow:none}
-.metric {position:relative; padding:2px clamp(20px,2.65vw,40px); display:flex; flex-direction:column; justify-content:space-between; min-height:74px; gap:15px; overflow-wrap:anywhere}
+.metric {position:relative; padding:1px clamp(16px,2vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(8px,2vh - 8px,12px); overflow-wrap:anywhere}
 .metric+.metric {border-left:1px solid var(--edge)}
-.metric strong {font-weight:550; font-size:clamp(25px,2.44vw,37px); letter-spacing:-.04em}
+.metric strong {font-weight:550; font-size:clamp(22px,min(2.4vw,3.3vh),29px); letter-spacing:-.04em}
 .metric strong small {color:var(--text); font-weight:460}
 .metric-title>span {text-shadow:0 1px 6px var(--bg); position:relative; isolation:isolate}
 .metric-title>span::before {
@@ -184,12 +186,12 @@ footer {order:4}
   background:color-mix(in srgb,var(--bg) 58%,transparent);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 16%,transparent);
 }
-.metrics .warnings {margin:20px 24px -8px; padding:11px 14px; border:1px solid var(--border); background:color-mix(in srgb,var(--field) 70%,transparent); border-radius:14px}
+.metrics .warnings {margin:14px var(--pad) -4px; padding:9px 12px; border:1px solid var(--border); background:color-mix(in srgb,var(--field) 70%,transparent); border-radius:12px}
 .metrics .warnings svg {margin-top:1px}
 .panel-heading h2 {letter-spacing:-.55px; font-weight:560}
 .setup,.preview.panel {--frost:blur(14px) saturate(118%)}
-.input-shell,.side-switch,.presets button,.plot-style {border-radius:14px; border-color:var(--edge); box-shadow:inset 0 1px 6px #0002,0 1px 1px var(--sheen)}
-.side-switch button {border-radius:10px}
+.input-shell,.side-switch,.presets button,.plot-style {border-radius:11px; border-color:var(--edge); box-shadow:inset 0 1px 6px #0002,0 1px 1px var(--sheen)}
+.side-switch button {border-radius:8px}
 .input-shell {transition:border-color .28s,box-shadow .28s,background .28s}
 .input-shell:focus-within {border-color:var(--text); box-shadow:0 2px 16px #e4edff16,inset 0 1px 5px #0002}
 .presets button:not([aria-pressed=true]),.level:not(.accent) .level-tag,.guide span {background:var(--capsule)}
@@ -213,10 +215,8 @@ dialog::backdrop {background:#01020868; backdrop-filter:blur(9px)}
 }
 @keyframes drawer-in {from {opacity:0;transform:translateX(-24px) scale(.98)}}
 @keyframes arrive {from {opacity:0; transform:translateY(13px) scale(.993)}}
-@keyframes focus-in {from {opacity:0; transform:translateY(6px); filter:blur(5px)}}
 @keyframes reveal {from {clip-path:inset(-10% 100% -10% -2%);opacity:.2} to {clip-path:inset(-10% -2% -10% -2%);opacity:1}}
 .page-heading {animation:arrive .55s var(--ease) backwards}
-h1 {animation:focus-in .75s var(--ease) .04s backwards}
 .metrics {animation:arrive .62s var(--ease) .09s backwards}
 .workspace {animation:arrive .68s var(--ease) .15s backwards}
 .drawing {animation:reveal .68s var(--ease) backwards}
@@ -238,52 +238,51 @@ button:active:enabled:not(.level-tag,.hint,.slider-labels button) {transform:sca
 .markets::before,.plot-style::before {inset:3px auto 3px 3px; width:calc(50% - 4px); border-radius:16px; background:color-mix(in srgb,var(--ink) 15%,transparent); box-shadow:inset 0 1px var(--edge),0 0 12px var(--sheen)}
 .markets:has(button:last-child[aria-pressed=true])::before,.plot-style:has(button:last-child[aria-pressed=true])::before {transform:translateX(calc(100% + 2px))}
 .plot-style button[aria-pressed=true],.side-switch button[aria-pressed=true] {background:transparent; box-shadow:none; border-color:transparent}
-.side-switch::before {inset:4px auto 4px 4px; width:calc(50% - 6px); box-sizing:border-box; border-radius:10px; --side:var(--positive); background:color-mix(in srgb,var(--side) 14%,transparent); border:1px solid color-mix(in srgb,var(--side) 30%,transparent)}
+.side-switch::before {inset:4px auto 4px 4px; width:calc(50% - 6px); box-sizing:border-box; border-radius:8px; --side:var(--positive); background:color-mix(in srgb,var(--side) 14%,transparent); border:1px solid color-mix(in srgb,var(--side) 30%,transparent)}
 .side-switch:has(.short[aria-pressed=true])::before {transform:translateX(calc(100% + 4px)); --side:var(--negative)}
 :root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after, :root[data-motion=off] dialog::backdrop {transition:none!important;scroll-behavior:auto!important}
 :root[data-motion=off] *:not(.chrome), :root[data-motion=off] dialog::backdrop {animation-delay:-2s!important}
 :root[data-motion=off] .chrome,:root[data-motion=off] .reflections::after {animation-play-state:paused}
 :root[data-motion=off] button:is(:hover,:active):enabled:not(.slider-labels button,.quick-readout) {transform:none}
-@media (max-height:900px) and (min-width:901px) {
-  .page-heading {padding-top:17px}
-  h1 {font-size:51px; margin:11px auto 17px}
-  .metrics {padding-block:17px}
-  .metric {min-height:67px; gap:11px}
-  .chrome {top:-70px}
+@media (max-height:820px) and (min-width:761px) {
+  .chrome {top:-62px}
+}
+/* Short laptop windows share one row for the logo, title and actions. */
+@media (max-height:759px) and (min-width:761px) {
+  .page-heading {grid-template-columns:1fr auto auto 1fr; padding-block:14px}
+  .page-heading .brand {background:none; border:0; box-shadow:none; padding:0 7px 0 0; -webkit-backdrop-filter:none; backdrop-filter:none}
+  .page-heading .brand svg {width:24px; height:24px}
+  .page-heading .brand span {display:none}
+  .page-heading h1 {grid-column:3; grid-row:1; font-size:25px; margin:0}
+  .metrics {padding-block:12px}
+  .chrome {top:-98px}
 }
 @media (max-width:1024px) {
-  :root {--panel-radius:29px}
-  .metrics {padding-block:20px}
-  .metric {padding-inline:22px}
+  :root {--panel-radius:22px}
+  .metric {padding-inline:16px}
   .chrome {width:124%; left:-14%}
 }
-@media (max-width:900px) {
-  :root {--wall-height:565px}
-  .page-heading {padding-top:21px}
+@media (max-width:760px) {
+  :root {--wall-height:470px}
+  .page-heading {padding-top:14px}
   .page-heading .jump-setup {display:inline-flex}
-  .markets button {width:72px; height:28px}
-  .menu-trigger {width:36px; height:36px}
-  .metric {min-height:77px; gap:12px}
-  .metrics .warnings {margin:18px 16px -4px; padding:9px 11px; font-size:12px}
+  .metric {gap:8px}
+  .metrics .warnings {margin:13px 14px -3px; padding:8px 10px; font-size:12px}
   .chrome {width:142%; left:-25%; top:-20px}
   .reflections::after {background:radial-gradient(ellipse 13% 15% at 60% 32%,#ff812ed1,transparent),radial-gradient(ellipse 36% 45% at 82% 39%,#7189bcaf,transparent),radial-gradient(ellipse 28% 26% at 24% 28%,#637eaf9c,transparent)}
-}
-@media (max-width:760px) {
   .page-heading .jump-setup {width:36px; padding:0}
   .page-heading .jump-setup span {display:none}
-  .page-heading {padding-top:18px}
-  h1 {font-size:clamp(37px,7.15vw,49px); margin:17px auto 22px}
-  .metric {padding-inline:16px}
-  .metric strong {font-size:clamp(20px,3.55vw,27px)}
+  h1 {font-size:32px; margin:12px auto 15px}
+  .metric {padding-inline:14px}
+  .metric strong {font-size:clamp(18px,3.2vw,22px)}
   .metric strong.compact {font-size:16px}
   .markets button {width:67px; font-size:12px; gap:5px}
   .brand {font-size:13px}
-  .chrome {top:-10px}
   .page-heading .secondary {border-radius:50%}
   .sidebar.dock {gap:7px}
 }
 @media (max-width:580px) {
-  :root {--panel-radius:26px; --wall-height:505px}
+  :root {--panel-radius:21px; --wall-height:430px}
   .head-controls,.actions {gap:6px}
   .page-heading .button,.menu-trigger {width:35px; height:35px; padding:0}
   .markets button {width:33px; height:27px}
@@ -292,17 +291,16 @@ button:active:enabled:not(.level-tag,.hint,.slider-labels button) {transform:sca
   .brand svg {width:17px; height:17px}
   .chrome {top:1px; left:-56%; width:190%}
   .metrics {grid-template-columns:repeat(2,minmax(0,1fr)); padding:0}
-  .metric {padding:15px 17px 17px}
-  .metric.size {grid-column:1/-1; align-items:center; flex-direction:row; border-bottom:1px solid var(--border); min-height:68px; gap:8px; padding:15px 17px}
+  .metric {padding:12px 15px 14px}
+  .metric.size {grid-column:1/-1; align-items:center; flex-direction:row; border-bottom:1px solid var(--border); gap:8px; padding:12px 15px}
   .metric.size+.metric {border:0}
-  .metric.size strong {font-size:26px}
+  .metric.size strong {font-size:22px}
   .metric.size .metric-title {flex:none}
   .metric.size .metric-baseline {flex:initial; justify-content:flex-end}
-  .metric strong {font-size:clamp(18px,5.2vw,24px)}
-  .metric:not(.size) {min-height:95px}
+  .metric strong {font-size:clamp(17px,4.9vw,21px)}
   .metrics .warnings {margin:0 11px 11px}
   .reflections::after {opacity:.7}
-  h1 {margin:21px auto 22px; font-size:clamp(31px,8.95vw,44px)}
+  h1 {margin:16px auto; font-size:clamp(26px,7.4vw,31px)}
 }
 @media (max-width:375px) {
   .head-controls,.actions {gap:4px}
@@ -310,9 +308,7 @@ button:active:enabled:not(.level-tag,.hint,.slider-labels button) {transform:sca
   .markets button {width:26px; height:23px}
   .brand {padding:6px 8px; gap:4px; font-size:11px}
   .brand svg {width:15px;height:15px}
-  .metric,.metric.size {padding:14px}
-  .metric.size {min-height:61px}
-  .metric.size strong {font-size:22px}
+  .metric,.metric.size {padding:11px 12px}
 }
 
 /* Changed digits roll in place. The departing digit is decorative only. */
