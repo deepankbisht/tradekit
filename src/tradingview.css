@@ -1,0 +1,42 @@
+.market-view .tv-open {gap:6px}
+.tv-plot.market-path {min-height:184px; min-width:0; flex:1 1 auto; touch-action:auto; outline-offset:0}
+.tv-canvas {position:absolute; inset:0}
+.tv-inspect {position:absolute; left:8px; top:8px; z-index:4; pointer-events:none; padding:7px 10px; line-height:1.42; font-size:11px; font-variant-numeric:tabular-nums; color:var(--muted); background:color-mix(in srgb,var(--card) 95%,transparent); border:1px solid var(--edge); border-radius:10px; box-shadow:0 4px 20px #0002}
+.tv-inspect.left {left:auto; right:84px}
+.tv-inspect b {display:block; font-size:13px; color:var(--ink)}
+.tv-link,.tv-info button,.tv-notice a {color:var(--ink); text-decoration:none; font-weight:550}
+.tv-link {display:inline-flex; align-items:center; gap:3px}
+.tv-link:hover,.tv-info button:hover,.tv-notice a:hover {text-decoration:underline}
+.tv-toolbar,.tv-credit {display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px}
+.tv-interval-row {display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap}
+.tv-interval-row>span {font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.04em}
+.tv-check {font-variant-numeric:tabular-nums; letter-spacing:0; white-space:nowrap}
+.timeframes.period {align-self:flex-start; width:max-content; gap:2px}
+.timeframes.period button {min-width:39px; font-size:12px; font-weight:570; padding-inline:8px; font-variant-numeric:tabular-nums}
+.timeframes.period button[aria-pressed=true] {background:var(--cream); color:var(--on-primary)}
+.market-view>.tv-interval-row+.tv-plot {min-height:153px}
+@container (max-width:330px){
+  .timeframes.period button {min-width:30px; font-size:11px; padding-inline:6px}
+  .tv-interval-row>.period:not(.timeframes) button {padding-inline:6px}
+}
+.tv-credit {justify-content:space-between}
+.tv-credit,.tv-info,.tv-notice {color:var(--muted); line-height:1.4; font-size:12px}
+.tv-notice {font-size:11px}
+.tv-widget {width:100%; min-width:0; flex:1 1 auto; min-height:210px; border:none; border-radius:11px; background:var(--field)}
+.tv-expanded {display:flex; flex-direction:column; gap:12px}
+dialog.wide:has(.tv-expanded) {background:var(--card)}
+.preview .tv-toolbar .mode-switch svg {display:block}
+.preview .wide:has(.tv-expanded) h2 {font-size:clamp(16px,2.8vw,22px)}
+.tv-expanded .tv-plot,.tv-expanded .tv-widget {height:min(54dvh,580px); min-height:235px; flex:none}
+.tv-toolbar button[aria-pressed=true].mode-switch {border-color:var(--warning); color:var(--warning)}
+@container (max-width:500px){
+  .tv-open span {display:none}
+  .preview .plot-controls .tv-open svg {display:block}
+  .preview .plot-controls .tv-open {padding:0; width:30px}
+}
+@media (max-width:500px) {
+  .tv-toolbar {gap:6px}
+  .tv-toolbar .mode-switch {padding:0 7px}
+  .tv-plot.market-path {min-height:175px}
+  .tv-credit,.tv-info {font-size:11px}
+}
