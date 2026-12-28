@@ -2,14 +2,14 @@ import { LiquidGlass } from './LiquidGlass.tsx'
 import { AnimatedNumber } from './AnimatedNumber.tsx'
 import { useRef, useState, useId, type PointerEvent } from 'react'
 import Decimal from 'decimal.js'
-import { ChartCandlestick, ChartSpline, GripVertical, Maximize2, MoveVertical, TrendingDown, TrendingUp } from 'lucide-react'
+import { ChartCandlestick, ChartSpline, GripVertical, Maximize2, MoveVertical, Radio, TrendingDown, TrendingUp } from 'lucide-react'
 import { segmentLabel } from './india.ts'
 import { format, money, type Setup } from './calculator.ts'
 import { Hint, type Update } from './controls.tsx'
 
 type Level = 'entry' | 'stop' | 'target'
 export type ChartStyle = 'area'|'candles'
-type ChartProps = { setup: Setup, update: Update, expand?: () => void, style:ChartStyle, setStyle:(v:ChartStyle)=>void }
+type ChartProps = { setup: Setup, update: Update, expand?: () => void, market?:()=>void, style:ChartStyle, setStyle:(v:ChartStyle)=>void }
 const labels = {entry:'Entry', stop:'SL', target:'TP'}
 const names = {entry:'Entry price', stop:'Stop loss', target:'Take profit'}
 const colors = {entry:'accent', stop:'negative', target:'positive'}
@@ -67,7 +67,7 @@ function coordinates(s: Setup) {
 const priceDigits = (s:Setup) => Math.max(2,...[s.entry,s.stop,s.target].map(v=>v.split('.')[1]?.length || 0))
 const stepFor = (s:Setup) => 10 ** -priceDigits(s)
 
-export function Chart({setup:s,update,expand,style,setStyle}: ChartProps) {
+export function Chart({setup:s,update,expand,market,style,setStyle}: ChartProps) {
   const id = useId()
   const surface = useRef<HTMLDivElement>(null)
   const [hover,setHover]=useState<number|null>(null)
@@ -136,6 +136,7 @@ export function Chart({setup:s,update,expand,style,setStyle}: ChartProps) {
     <div className="row panel-heading">
       {expand && <h2>Trade preview<Hint>This illustration uses sample prices. Percentages show movement from entry, before leverage and fees. Very close levels are separated for readability.</Hint></h2>}
       <div className="plot-controls">
+        {market && <button className="mode-switch" onClick={market}><Radio size={15}/>Market</button>}
         <div className="plot-style" role="group" aria-label="Chart style">
           <button aria-label="Candlestick chart" title="Candlesticks" aria-pressed={style==='candles'} onClick={()=>setStyle('candles')}><ChartCandlestick/></button>
           <button aria-label="Area chart" title="Area chart" aria-pressed={style==='area'} onClick={()=>setStyle('area')}><ChartSpline/></button>
@@ -146,7 +147,7 @@ export function Chart({setup:s,update,expand,style,setStyle}: ChartProps) {
     {expand && <div className="preview-info">
       <strong><AnimatedNumber value={money(s.entry,s.currency,true)}/></strong>
       {s.side==='long' ? <span className="positive"><TrendingUp/>Long</span> : <span className="negative"><TrendingDown/>Short</span>}
-      <span>{s.india ? segmentLabel(s.india) : s.currency+' · '+s.leverage+'×'}</span>
+      <span>{s.quoteSymbol && s.quoteSymbol+' · '}{s.india ? segmentLabel(s.india) : s.currency+' · '+s.leverage+'×'}</span>
     </div>}
     <div className="plot-frame">
     {style==='area' && <div className="axis">

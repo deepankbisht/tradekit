@@ -236,7 +236,7 @@ export function TradeForm({setup, update, calc, reset, switchSegment, currencyPi
 
 export function Help() {
   return <div className="help">
-    <p>Use TradeKit for shares or other assets priced per unit in a single currency. All prices are entered manually.</p>
+    <p>Use TradeKit for shares or other assets priced per unit in a single currency. Enter prices manually or use a market quote in the web app.</p>
     <h3>1. Set your risk</h3>
     <p>Enter your balance and the percentage you’re willing to lose at the stop. For example, 1% of $10,000 gives you a $100 risk budget.</p>
     <h3>2. Choose your prices</h3>
@@ -246,7 +246,7 @@ export function Help() {
     <p>Margin equals entry value divided by leverage. The risk/reward ratio compares the loss at the stop with the net gain at the target. Percentages in the summary are relative to your balance.</p>
     <h3>Assumptions and privacy</h3>
     <p>These estimates assume exact fills. Gaps, slippage, funding, borrowing costs, taxes and liquidation can change actual results. Options and inverse contracts require different calculations.</p>
-    <p>Saved setups and the last 30 edited plans stay in this browser. The chart is illustrative. TradeKit does not connect to a broker or place orders.</p>
+    <p>Saved setups and the last 30 edited plans stay in this browser. The trade preview uses sample prices. In the web app, choose Market to check a quote and Use price to preview a new entry. TradeKit never places orders.</p>
     <div className="references"><CircleHelp size={15}/> Formula references
       <a href="https://www.cmegroup.com/education/courses/trade-and-risk-management/proper-position-size" target="_blank" rel="noreferrer">CME Group</a>
       <a href="https://www.bybit.com/en/help-center/article/Profit-Loss-Calculations-USDC-Contract" target="_blank" rel="noreferrer">Bybit</a>
@@ -295,7 +295,8 @@ export function IndiaHelp() {
     <p>For a ₹1,00,000 balance, a 1% budget allows ₹1,000 of estimated loss including charges. TradeKit finds the largest whole number of shares or lots within that budget and your available funds. Ratios and P&amp;L include estimated charges. Chart percentages show price changes.</p>
     <p>Brokerage defaults use Zerodha’s resident retail schedule. Edit them under Brokerage &amp; charges. Estimates assume one order each way, with standard BSE cash rates. STT and stamp duty round to rupees. For intraday equity we estimate STT using the average of both prices. Broker rounding and daily aggregation may differ.</p>
     <h3>Assumptions and privacy</h3>
-    <p>Rates and presets were checked on 27 Dec 2026. Verify lot size, margin and permitted price increments with your broker. Gaps and slippage can increase losses. Income tax is excluded. No live quotes or orders. Saved setups and the last 30 edits stay in this browser.</p>
+    <p>Rates and presets were checked on 27 Dec 2026. Verify lot size, margin and permitted price increments with your broker. Gaps and slippage can increase losses. Income tax is excluded. Saved setups and the last 30 edits stay in this browser.</p>
+    <p>In the web app, Market shows the source and time of each quote. Public NSE prices are delayed. Check the timestamp before choosing Use price. The trade preview uses sample prices. TradeKit never places orders.</p>
     <div className="references">
       <CircleHelp size={15}/> Sources
       <a href="https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies" target="_blank" rel="noreferrer">NSE levies</a>

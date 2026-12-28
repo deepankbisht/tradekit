@@ -9,6 +9,9 @@ import { derivatives, indiaSample, segmentLabel, type Segment } from './india.ts
 import { TradeForm, Help, IndiaHelp, Modal, type Update } from './controls.tsx'
 import { Summary, Breakdown, Metrics } from './Summary.tsx'
 import { Chart, type ChartStyle } from './Chart.tsx'
+import { Market } from './Market.tsx'
+import { parseFrame,type Frame } from './tradingview.ts'
+import { marketKind } from './quotes.ts'
 import '@fontsource-variable/dm-sans/standard.css'
 import './style.css'
 import './glass.css'
@@ -17,6 +20,10 @@ type Library = 'saved' | 'history'
 type Overlay = 'search' | 'help' | Library | 'chart' | 'save' | 'breakdown' | 'copy'
 type Plan = { name: string, setup: Setup, created: number }
 const keyPrefix = 'tradekit.v1.'
+const onlineApp=location.protocol==='http:'||location.protocol==='https:'
+const connectUpstox=onlineApp && new URLSearchParams(location.search).get('connect')==='upstox'
+const tradingView=onlineApp && new URLSearchParams(location.search).get('chart')==='tradingview'
+const linkedFrame=tradingView?new URLSearchParams(location.search).get('interval'):null
 function read<T>(key: string, fallback: T): T {
   try { return JSON.parse(localStorage.getItem(keyPrefix+key) || 'null') ?? fallback }
   catch { return fallback }
@@ -38,11 +45,11 @@ function plans(key: Library) {
   return Array.isArray(items) ? items.filter(validPlan) : []
 }
 function same(a: Setup,b: Setup) {
-  return JSON.stringify(a.india) === JSON.stringify(b.india) &&
+  return a.quoteSymbol===b.quoteSymbol && JSON.stringify(a.india) === JSON.stringify(b.india) &&
     (Object.keys(sample) as (keyof typeof sample)[]).every(k => a[k] === b[k] || Number(a[k]) === Number(b[k]))
 }
 function planTitle(s:Setup) {
-  return (s.india ? segmentLabel(s.india)+' · ' : '')+(s.side === 'long' ? 'Long' : 'Short')+' at '+money(s.entry,s.currency,true)
+  return (s.quoteSymbol || (s.india ? segmentLabel(s.india) : s.currency))+' · '+(s.side === 'long' ? 'Long' : 'Short')+' at '+money(s.entry,s.currency,true)
 }
 
 function CurrencyPicker({code, change}: {code: Currency, change: (c:Currency) => void}) {
@@ -163,7 +170,18 @@ function Atmosphere({motion}:{motion:boolean}) {
 }
 
 function App() {
-  const [setup,setSetup] = useState<Setup>(() => read<string>('market','india') === 'global' ? {...sample,currency:currencyCode()} : indiaSample())
+  const [setup,setSetup] = useState<Setup>(() => !connectUpstox && !tradingView && read<string>('market','india') === 'global' ? {...sample,currency:currencyCode()} : indiaSample())
+  const initialConnection=useRef(connectUpstox)
+  useEffect(()=>{
+    if(initialConnection.current||tradingView){
+      initialConnection.current=false
+      const url=new URL(location.href)
+      url.searchParams.delete('connect')
+      url.searchParams.delete('chart')
+      url.searchParams.delete('interval')
+      window.history.replaceState(null,'',url)
+    }
+  },[])
   const drafts = useRef<Partial<Record<Segment|'global',Setup>>>({})
   const lastSegment = useRef<Segment>('intraday')
   const [light,theme] = useState(() => read('light',false))
@@ -177,7 +195,11 @@ function App() {
     query.addEventListener('change',sync)
     return ()=>query.removeEventListener('change',sync)
   },[])
-  const [chartStyle, setChartStyle] = useState<ChartStyle>(()=>read<ChartStyle>('chartStyle','area'))
+  const [chartStyle, setChartStyle] = useState<ChartStyle>(()=>tradingView?'candles':read<ChartStyle>('chartStyle','area'))
+  const [timeframe,setFrame]=useState<Frame>(()=>parseFrame(linkedFrame??read('indiaFrame','D')))
+  const changeFrame=(f:Frame)=>{setFrame(f);store('indiaFrame',f)}
+  const [market,showMarket]=useState(onlineApp)
+  const instrumentGroup=[setup.currency,setup.india?.exchange,marketKind(setup),setup.india?.contract].join(':')
   const chart = { style:chartStyle,setStyle:(style:ChartStyle)=>{setChartStyle(style);store('chartStyle',style)} }
   const [overlay,show] = useState<Overlay|null>(null)
   const [name,rename] = useState('')
@@ -191,6 +213,8 @@ function App() {
   const close = () => { show(null); setIssue('') }
   const update: Update = patch => {
     const next = {...setup, ...patch}
+    if (!patch.quoteSymbol && (next.entry!==setup.entry||next.currency!==setup.currency||
+      next.india?.exchange!==setup.india?.exchange||next.india?.contract!==setup.india?.contract)) delete next.quoteSymbol
     pending.current = next
     setSetup(next)
     if (!next.india && next.currency !== setup.currency) store('currency',next.currency)
@@ -215,7 +239,7 @@ function App() {
     const next=draft?.india?.exchange === m.exchange ? {...draft} : indiaSample(segment,m.exchange)
     if (!derivatives(m) && !derivatives(next.india!)) {
       const cash=segment==='delivery' ? changeSide(setup,'long') : setup
-      Object.assign(next,{entry:cash.entry,stop:cash.stop,target:cash.target,side:cash.side})
+      Object.assign(next,{entry:cash.entry,stop:cash.stop,target:cash.target,side:cash.side,quoteSymbol:cash.quoteSymbol})
     } else if (derivatives(m) && derivatives(next.india!) && !draft) {
       next.india={...next.india!,contract:m.contract,lotSize:m.lotSize}
     }
@@ -251,6 +275,7 @@ function App() {
   }
   function load(p:Plan) {
     activate(p.setup)
+    showMarket(false)
     close()
     notify('Setup loaded')
   }
@@ -308,9 +333,12 @@ function App() {
           setSetup(setup.india ? indiaSample(setup.india.segment,setup.india.exchange) : {...sample,currency:setup.currency}); notify('Default setup restored')
         }}/>
         <div className="results">
-          {calc.result ?
-            <Chart {...chart} setup={setup} update={update} expand={() => show('chart')}/> :
-            <div className="panel placeholder"><LiquidGlass/><ChartCandlestick/><h2>Trade preview</h2><p>Check the highlighted fields to see the updated setup.</p></div>}
+          <Market {...chart} key={instrumentGroup} active={market} setup={setup} update={update} plan={()=>showMarket(false)} showConnection={initialConnection.current} light={light}
+            timeframe={setup.india?timeframe:'D'} changeFrame={changeFrame}/>
+          {!market && (calc.result ?
+            <Chart {...chart} setup={setup} update={update} expand={() => show('chart')} market={onlineApp?()=>showMarket(true):undefined}/> :
+            <div className="panel placeholder"><LiquidGlass/><ChartCandlestick/><h2>Trade preview</h2><p>Check the highlighted fields to see the updated setup.</p>
+              {onlineApp&&<button className="button secondary" onClick={()=>showMarket(true)}>Market</button>}</div>)}
           <Summary s={setup} calc={calc} details={() => show('breakdown')}/>
         </div>
       </div>
